@@ -1,34 +1,23 @@
 "use client";
-import React, { useState } from "react";
-import { Mail, Lock, User, ArrowRight, Loader2 } from "lucide-react";
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { InputField } from "@/components/Auth/FormFields";
+import { GoogleAuthButton } from "@/components/Auth/GoogleAuthButton";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import Link from "next/link";
+import { Form } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { GoogleIcon } from "@/components/ui/google-icon";
-import { GoogleAuthButton } from "@/components/Auth/GoogleAuthButton";
-import { InputField } from "@/components/Auth/FormFields";
+import { authClient } from "@/lib/auth-client";
 import { SignUpFormValues, signUpSchema } from "@/lib/schema/signupSchema";
-import {authClient} from "@/lib/auth-client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowRight, Loader2, Lock, Mail, User } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 const Signup = () => {
   const form = useForm<SignUpFormValues>({
@@ -43,60 +32,47 @@ const Signup = () => {
   const [pending, setPending] = useState(false);
   const { toast } = useToast();
 
+
+
   const onSubmit = async (data: SignUpFormValues) => {
-    form.reset()
-    await authClient.signUp.email({
-      email: data.email,
-      password: data.password,
-      name: data.name,
-    },
+    form.reset();
+    await authClient.signUp.email(
       {
-        onRequest:()=>{
-          setPending(true)
+        email: data.email,
+        password: data.password,
+        name: data.name,
+      },
+      {
+        onRequest: () => {
+          setPending(true);
         },
-        onSuccess:()=>{
+        onSuccess: () => {
           toast({
             title: "Account created",
-            description: "your account has been created check your email for confirmation",
+            description:
+              "your account has been created check your email for confirmation",
           });
-        console.log("success")
         },
         onError: (ctx) => {
-          console.log("error",ctx)
           toast({
-            variant:"destructive",
+            variant: "destructive",
             title: "something went wrong",
-            description: ctx.error.message??"something went wrong."
+            description: ctx.error.message ?? "something went wrong.",
           });
-          console.log("error",ctx.error.message)
-      },
-
-    })
-    setPending(false)
+        },
+      }
+    );
+    setPending(false);
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-background/80 p-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block">
-            <div className="flex items-center justify-center space-x-2">
-              <div className="w-8 h-8 rounded-md bg-primary/90 flex items-center justify-center text-white font-bold">
-                A
-              </div>
-              <h1 className="text-2xl font-bold">AffiliateX</h1>
-            </div>
-          </Link>
-        </div>
-
         <Card className="border-none shadow-lg">
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-bold text-center">
-              Create an account
+              Zakładasz konto
             </CardTitle>
-            <CardDescription className="text-center">
-              Enter your information to create your account
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -107,8 +83,8 @@ const Signup = () => {
                 <InputField
                   control={form.control}
                   name="name"
-                  label="Full name"
-                  placeholder="john doe"
+                  label="Imię i nazwisko"
+                  placeholder="Jan kowalski"
                   type="text"
                   icon={<User className="h-5 w-5 text-muted-foreground" />}
                 />
@@ -125,7 +101,7 @@ const Signup = () => {
                 <InputField
                   control={form.control}
                   name="password"
-                  label="Password"
+                  label="Hasło"
                   placeholder="••••••••"
                   type="password"
                   icon={<Lock className="h-5 w-5 text-muted-foreground" />}
@@ -135,7 +111,7 @@ const Signup = () => {
                 <InputField
                   control={form.control}
                   name="confirmPassword"
-                  label="Confirm Password"
+                  label="Powtórz hasło"
                   placeholder="••••••••"
                   type="password"
                   icon={<Lock className="h-5 w-5 text-muted-foreground" />}
@@ -150,7 +126,7 @@ const Signup = () => {
                     </>
                   ) : (
                     <>
-                      Sign up <ArrowRight className="h-4 w-4" />
+                      Zapisz <ArrowRight className="h-4 w-4" />
                     </>
                   )}
                 </Button>
@@ -162,28 +138,23 @@ const Signup = () => {
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t" />
               </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-card px-2 text-muted-foreground">
-                  Or continue with
-                </span>
-              </div>
             </div>
 
             <div className="flex gap-4 ">
               <GoogleAuthButton
                 action="signup"
-                buttonText="Sign up with Google"
+                buttonText="Zaloguj się z Google"
                 redirectTo="/dashboard"
               />
             </div>
 
             <div className="text-center text-sm">
-              Already have an account?{" "}
+              Masz konto?{" "}
               <Link
                 href="/login"
                 className="font-medium text-primary underline-offset-4 hover:underline"
               >
-                Log in
+                Zaloguj się
               </Link>
             </div>
           </CardFooter>

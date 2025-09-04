@@ -1,3 +1,52 @@
+// "use server";
+// import nodemailer from "nodemailer";
+
+// export async function sendEmail({
+//   to,
+//   subject,
+//   text,
+// }: {
+//   to: string;
+//   subject: string;
+//   text: string;
+// }) {
+
+//   const transporter = nodemailer.createTransport({
+//     host: "localhost",
+//     port: 1025,
+//     secure: false,
+//     ignoreTLS: true,
+//   });
+
+//   const devFrom = "dev@localhost.com";
+
+//   try {
+//     const info = await transporter.sendMail({
+//       from: devFrom,
+//       to: to.toLowerCase().trim(),
+//       subject: subject.trim(),
+//       text: text.trim(),
+//     });
+
+//     console.log("Email sent (dev):", info.messageId);
+//     console.log("Preview URL: http://localhost:1080");
+
+//     return {
+//       success: true,
+//       messageId: info.messageId,
+//     };
+//   } catch (error) {
+//     console.error("Error sending email:", error);
+//     return {
+//       success: false,
+//       message: "Failed to send email. Is your local MailDev",
+//     };
+//   }
+// }
+
+// npm install -g maildev
+// maildev
+
 "use server";
 import nodemailer from "nodemailer";
 
@@ -10,28 +59,26 @@ export async function sendEmail({
   subject: string;
   text: string;
 }) {
-  // Local SMTP server configuration (MailDev/MailHog)
   const transporter = nodemailer.createTransport({
-    host: "localhost", // MailDev/MailHog runs on your machine
-    port: 1025, // Default SMTP port for these tools
-    secure: false, // No TLS for local dev
-    ignoreTLS: true, // Skip certificate verification
-    // No auth needed for local dev
+    service: "gmail",
+    auth: {
+      user: process.env.GMAIL_USER,
+      pass: process.env.GMAIL_APP_PASSWORD,
+    },
+    tls: {
+      rejectUnauthorized: false, 
+    },
   });
-
-  // Default "from" address for development
-  const devFrom = "dev@localhost.com";
 
   try {
     const info = await transporter.sendMail({
-      from: devFrom,
+      from: `"OZZIP" <${process.env.GMAIL_USER}>`,
       to: to.toLowerCase().trim(),
       subject: subject.trim(),
       text: text.trim(),
     });
 
-    console.log("Email sent (dev mode):", info.messageId);
-    console.log("Preview URL: http://localhost:1080"); // MailDev web interface
+    console.log("Email sent:", info.messageId);
 
     return {
       success: true,
@@ -41,7 +88,7 @@ export async function sendEmail({
     console.error("Error sending email:", error);
     return {
       success: false,
-      message: "Failed to send email. Is your local MailDev/MailHog running?",
+      message: "Failed to send email",
     };
   }
 }

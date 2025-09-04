@@ -72,3 +72,6 @@ model Verification {
 
   @@map("verification")
 }
+
+
+// npx prisma generate

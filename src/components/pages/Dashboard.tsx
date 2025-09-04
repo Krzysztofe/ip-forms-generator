@@ -34,7 +34,7 @@ const Dashboard = () => {
   return (
     <div className="p-4">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <h1 className="text-2xl font-bold">Admin panel</h1>
         <Button
           variant="outline"
           onClick={handleSignOut}
@@ -48,12 +48,11 @@ const Dashboard = () => {
           ) : (
             <>
               <LogOut className="mr-2 h-4 w-4" />
-              Sign Out
+              Wyloguj
             </>
           )}
         </Button>
       </div>
-      <div>Welcome to your dashboard</div>
     </div>
   );
 };

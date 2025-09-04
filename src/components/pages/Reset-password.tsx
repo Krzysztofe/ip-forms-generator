@@ -38,18 +38,9 @@ const ResetPassword = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-background/80 p-4">
         <div className="w-full max-w-md">
-          <Card className="border-none shadow-lg">
-            <CardHeader className="space-y-1">
-              <CardTitle className="text-2xl font-bold text-center text-destructive">
-                Invalid Token
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-center">
-              <p className="text-muted-foreground mb-4">
-                The password reset link is invalid or has expired.
-              </p>
-            </CardContent>
-          </Card>
+          <p className="text-muted-foreground mb-4">
+            LInk do zmiany hasła jest błędny lub nieważny
+          </p>
         </div>
       </div>
     );
@@ -92,25 +83,11 @@ const ResetPassword = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-background/80 p-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block">
-            <div className="flex items-center justify-center space-x-2">
-              <div className="w-8 h-8 rounded-md bg-primary/90 flex items-center justify-center text-white font-bold">
-                A
-              </div>
-              <h1 className="text-2xl font-bold">AffiliateX</h1>
-            </div>
-          </Link>
-        </div>
-
         <Card className="border-none shadow-lg">
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-bold text-center">
-              Reset Password
+              Zmień hasło
             </CardTitle>
-            <CardDescription className="text-center">
-              Enter your new password
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -121,7 +98,7 @@ const ResetPassword = () => {
                 <InputField
                   control={form.control}
                   name="password"
-                  label="New Password"
+                  label="Nowe hasło"
                   placeholder="••••••••"
                   type="password"
                   icon={<Lock className="h-5 w-5 text-muted-foreground" />}
@@ -131,7 +108,7 @@ const ResetPassword = () => {
                 <InputField
                   control={form.control}
                   name="confirmPassword"
-                  label="Confirm New Password"
+                  label="Powtórz nowe hasło"
                   placeholder="••••••••"
                   type="password"
                   icon={<Lock className="h-5 w-5 text-muted-foreground" />}
@@ -146,7 +123,7 @@ const ResetPassword = () => {
                     </>
                   ) : (
                     <>
-                      Reset Password <ArrowRight className="h-4 w-4 ml-2" />
+                      Zmień hasło <ArrowRight className="h-4 w-4 ml-2" />
                     </>
                   )}
                 </Button>
@@ -156,12 +133,12 @@ const ResetPassword = () => {
         </Card>
 
         <div className="mt-4 text-center text-sm">
-          Remember your password?{" "}
+          Pamiętasz hasło?{" "}
           <Link
             href="/login"
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
-            Log in
+            Zaloguj
           </Link>
         </div>
       </div>

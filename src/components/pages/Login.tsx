@@ -25,6 +25,7 @@ const Login = () => {
   const [pending, setPending] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -57,7 +58,7 @@ const Login = () => {
             description: ctx.error.message ?? "something went wrong",
           });
         },
-      },
+      }
     );
     setPending(false);
   };
@@ -65,25 +66,11 @@ const Login = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-background/80 p-4">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block">
-            <div className="flex items-center justify-center space-x-2">
-              <div className="w-8 h-8 rounded-md bg-primary/90 flex items-center justify-center text-white font-bold">
-                A
-              </div>
-              <h1 className="text-2xl font-bold">AffiliateX</h1>
-            </div>
-          </Link>
-        </div>
-
         <Card className="border-none shadow-lg">
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-bold text-center">
-              Welcome back
+              Zaloguj się
             </CardTitle>
-            <CardDescription className="text-center">
-              Enter your credentials to access your account
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -95,7 +82,7 @@ const Login = () => {
                   control={form.control}
                   name="email"
                   label="Email"
-                  placeholder="john.doe@example.com"
+                  placeholder="kamil@ozzip.com"
                   type="email"
                   icon={<Mail className="h-5 w-5 text-muted-foreground" />}
                 />
@@ -103,7 +90,7 @@ const Login = () => {
                 <InputField
                   control={form.control}
                   name="password"
-                  label="Password"
+                  label="Hasło"
                   placeholder="••••••••"
                   type="password"
                   icon={<Lock className="h-5 w-5 text-muted-foreground" />}
@@ -114,14 +101,14 @@ const Login = () => {
                   <CheckboxField
                     control={form.control}
                     name="rememberMe"
-                    label="Remember me"
+                    label="Zapamiętaj"
                   />
 
                   <Link
                     href="/forgot-password"
                     className="text-sm font-medium text-primary hover:underline"
                   >
-                    Forgot password?
+                    Nie pamiętasz hasła?
                   </Link>
                 </div>
 
@@ -133,7 +120,7 @@ const Login = () => {
                     </>
                   ) : (
                     <>
-                      Log in <ArrowRight className="h-4 w-4" />
+                      Zaloguj <ArrowRight className="h-4 w-4" />
                     </>
                   )}
                 </Button>
@@ -145,27 +132,22 @@ const Login = () => {
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t" />
               </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-card px-2 text-muted-foreground">
-                  Or continue with
-                </span>
-              </div>
             </div>
 
             <div className="flex gap-4 ">
               <GoogleAuthButton
                 action="login"
-                buttonText="Sign up with Google"
+                buttonText="Zaloguj się z Google"
                 redirectTo="/dashboard"
               />
             </div>
             <div className="text-center text-sm">
-              Don't have an account?{" "}
+              Nie masz konta?{" "}
               <Link
                 href="/signup"
                 className="font-medium text-primary underline-offset-4 hover:underline"
               >
-                Sign up
+                Załóż nowe konto
               </Link>
             </div>
           </CardFooter>
